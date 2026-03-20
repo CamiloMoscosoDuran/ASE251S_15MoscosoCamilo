@@ -1,0 +1,135 @@
+<div [class.dark-mode]="darkMode()" class="container">
+  <div class="card">
+    <!-- Header con control de tema -->
+    <div class="header">
+      <h1>{{ title() }}</h1>
+      <button class="theme-btn" (click)="toggleDarkMode()" title="Cambiar tema">
+        {{ darkMode() ? '☀️' : '🌙' }}
+      </button>
+    </div>
+
+    <!-- Foto de perfil -->
+    <div class="profile-image-wrapper">
+      <img [src]="profile.profileImage" [alt]="profile.fullName" class="profile-image">
+    </div>
+
+    <!-- Datos personales -->
+    <div class="personal-info">
+      <h2>{{ profile.fullName }}</h2>
+      <p class="career">{{ profile.career }}</p>
+      <p class="semester">Semestre: {{ profile.semester }}</p>
+      <p class="age" *ngIf="profile.age">Edad: {{ profile.age }} años</p>
+    </div>
+
+    <!-- Frase profesional dinámica -->
+    <div class="professional-phrase-section">
+      <p class="professional-phrase">{{ getCurrentPhrase() }}</p>
+      <button class="change-phrase-btn" (click)="changeProfessionalPhrase()">
+        Cambiar frase ↻
+      </button>
+    </div>
+
+    <!-- Contacto -->
+    <div class="contact-section">
+      <h3>Contacto</h3>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="icon">📧</span>
+          <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📱</span>
+          <a [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+        </div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          <span>{{ profile.city }}</span>
+        </div>
+      </div>
+
+      <!-- Enlaces sociales -->
+      <div class="social-links">
+        <a [href]="profile.github" target="_blank" class="social-btn github-btn" title="GitHub">
+          <span>GitHub</span>
+        </a>
+        <a [href]="profile.linkedin" target="_blank" class="social-btn linkedin-btn" title="LinkedIn">
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sobre mí -->
+    <div class="about-section">
+      <h3>Sobre mí</h3>
+      <p>{{ profile.about }}</p>
+    </div>
+
+    <!-- Skills -->
+    <div class="skills-section">
+      <h3>Habilidades Técnicas</h3>
+      <div class="skills-container">
+        <div *ngFor="let skill of skills" class="skill-badge">
+          {{ skill }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Formación Académica -->
+    <div class="education-section">
+      <h3>Formación Académica</h3>
+      <div class="education-list">
+        <div *ngFor="let edu of education" class="education-item">
+          <div class="education-header">
+            <h4>{{ edu.degree }}</h4>
+            <span class="year">{{ edu.year }}</span>
+          </div>
+          <p class="institution">{{ edu.institution }}</p>
+          <p class="details">{{ edu.details }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proyectos -->
+    <div class="projects-section">
+      <h3>Proyectos</h3>
+      <div class="projects-grid">
+        <div *ngFor="let project of projects" class="project-card">
+          <h4>{{ project.name }}</h4>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="technologies">
+            <span *ngFor="let tech of project.technologies" class="tech-tag">
+              {{ tech }}
+            </span>
+          </div>
+          <a [href]="project.link" class="project-link">Ver más →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información adicional -->
+    <div class="extra-info-section">
+      <button class="toggle-info-btn" (click)="toggleExtraInfo()">
+        {{ showExtraInfo() ? '▼' : '▶' }} Información Adicional
+      </button>
+      <div *ngIf="showExtraInfo()" class="extra-info-content">
+        <div class="extra-info-item">
+          <h4>Objetivo Profesional</h4>
+          <p>Desarrollar soluciones tecnológicas innovadoras que impacten positivamente la experiencia del usuario, mientras crezco como profesional en un entorno colaborativo y desafiante.</p>
+        </div>
+        <div class="extra-info-item">
+          <h4>Intereses</h4>
+          <p>Desarrollo web frontend, arquitectura de software, UI/UX design, contribuciones a proyectos open source, y aprendizaje continuo de nuevas tecnologías.</p>
+        </div>
+        <div class="extra-info-item">
+          <h4>Disponibilidad</h4>
+          <p>Disponible para proyectos a tiempo completo, prácticas profesionales, o colaboraciones en proyectos interesantes. Horarios flexibles y ubicación remota.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="card-footer">
+      <p>© 2026 {{ profile.fullName }} | Desarrollador Web</p>
+    </footer>
+  </div>
+</div>
